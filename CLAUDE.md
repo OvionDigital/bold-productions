@@ -188,7 +188,7 @@ Houd dit bij bij elk nieuw component.
 | `VimeoEmbed.astro`     | Vimeo met vaste verhouding, altijd `dnt=1`. Met bediening: gevel (thumbnail + afspeelknop uit oEmbed, `lib/vimeo.ts`), speler laadt pas bij klik (`vimeo-facade.ts`) + VideoObject-JSON-LD. `background`: decoratief lazy iframe, vullend bijgesneden op de eigen verhouding van de video (oEmbed `--video-ratio`, container-units), dus geen zwarte balken. Afspeelknop: glazen ring + witte driehoek, bij hover accentvulling, rustige puls (niet bij reduced motion). |
 | `CmsPicture.astro`     | Drop-in i.p.v. astro:assets `<Picture>`: lokaal (`ImageMetadata`) ongewijzigd gedrag; Sanity (`RemoteImage`) srcset via Sanity's CDN (`?auto=format`), zonder `width`/`height`-attributen (Chromium-flexbug, zie image.ts) — `aspect-ratio` reserveert de ruimte. `aspectRatio`-prop om te croppen. |
 | `DecoTriangles.astro`  | Zes oranje driehoekjes rond een beeld (structuur exact als Webflow).                                    |
-| `CaseCard.astro`       | Casekaart: foto, diagonale gradient, titel + intro, link naar /<soort>/cases/[slug].                              |
+| `CaseCard.astro`       | Casekaart: foto, diagonale gradient, titel + intro, link naar /<soort>/cases/[slug]. `hoverVideo` (casesoverzicht): headervideo van de case speelt bij hover (muis), fadet weg bij verlaten. |
 | `ContactForm.astro`    | Formulier (velden uit `data/forms.ts`: contact, offerte, offerte-business, trouwfilm; tekst met `hint`, keuzerondjes, keuzelijst, meerkeuze-dropdown met groepen en `required`, "Anders"-veld via `other`), honeypot, verborgen `_formulier`/`_pagina`/`_kop` voor de mail, succes/fout; verzenden via `contact-form.ts` naar `/api/form`. Beweging: velden lichten op met accentlijn onderaan, "Anders"-veld, meerkeuzepaneel en meldingen komen zacht binnen (`reveal-up`), vinkje springt even; na verzenden scrolt de succesmelding in beeld. |
 | `VimeoBackground.astro`| Vimeo-achtergrondvideo (cover). Laadt na window.load, fadet in bij 'play' (gedrag: `hero-video.ts`). `playOnHover`: laden/afspelen bij hover (split-hero, `split-hero.ts`). |
 | `ContactLinks.astro`   | Lijst bel/mail/WhatsApp-links met icoon (volgt tel:/mailto:/anders WhatsApp). ContactSection en TextMedia `links`. |
@@ -241,7 +241,8 @@ Houd dit bij bij elk nieuw component.
 | `random-pick.ts`       | `[data-random-pick="N"]`: elke keer N willekeurige kandidaten (logostrip, uitgelichte case); lijsten met `[data-random-list]` krijgen dezelfde keuze. |
 | `lenis.ts`             | Lenis smooth scroll gekoppeld aan GSAP ticker/ScrollTrigger; `scrollToTarget`. |
 | `scroll-animations.ts` | `[data-animate]` fade-in-up (top 70%, eenmalig), `[data-animate-stagger]` kinderen na elkaar (top 80%) en anchor-links met offset. |
-| `split-hero.ts`        | Split-hero: .is-hovered bij hover/focus (≥1280, muis), Vimeo laden bij eerste hover (na window.load), daarna vanaf 0 afspelen, pauze bij verlaten. |
+| `split-hero.ts`        | Split-hero: .is-hovered bij hover/focus (≥1280, muis) + hover-video via `hover-vimeo.ts`. |
+| `hover-vimeo.ts`       | VimeoBackground `playOnHover`: laden bij eerste hover (na window.load), daarna vanaf 0 afspelen, pauze bij verlaten (postMessage, geen player.js). `bindHoverVimeo` (split-hero) en `[data-hover-vimeo]` (casekaarten, alleen muis). |
 | `hero-video.ts`        | Zet de Vimeo-src na window.load (mobiel alleen met loadOnMobile), fade-in via postMessage 'play'. |
 | `scroll-highlight.ts`  | SplitType + ScrollTrigger scrub: letters van 15% naar 100% met gloed; `stagger` bepaalt de breedte van de gloed.      |
 | `background-video.ts`  | IntersectionObserver: video-src zetten en afspelen in beeld, pauzeren erbuiten. |

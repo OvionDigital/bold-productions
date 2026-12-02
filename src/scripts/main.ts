@@ -19,6 +19,7 @@ import { initClickTracking } from './tracking';
 import { initMultiselects } from './multiselect';
 import { initCaseFilters } from './case-filter';
 import { initHoverVideos } from './hover-video';
+import { initHoverVimeos } from './hover-vimeo';
 import { initDrawShapes } from './draw-shapes';
 import { initVimeoFacades } from './vimeo-facade';
 import { initRandomPicks } from './random-pick';
@@ -57,6 +58,7 @@ const modules: [string, () => unknown][] = [
   ['multiselect', initMultiselects],
   ['case-filter', initCaseFilters],
   ['hover-video', initHoverVideos],
+  ['hover-vimeo', initHoverVimeos],
   ['draw-shapes', initDrawShapes],
   ['vimeo-facade', initVimeoFacades],
 ];

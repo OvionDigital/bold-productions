@@ -809,7 +809,8 @@ const contact = footerContact(siteContact);
       <h3 class="sg-subtitle">CaseGrid</h3>
       <p class="sg-note">
         <code>&lt;CaseGrid filters items emptyText label /&gt;</code>, props via <code>caseGridProps(cases, 'events')</code>. Filteren in
-        <code>case-filter.ts</code>; <code>?filter=events</code> kiest vooraf een doelgroep. Hier vier cases.
+        <code>case-filter.ts</code>; <code>?filter=events</code> kiest vooraf een doelgroep. Kaarten met <code>hoverVideo</code>: bij hover (muis)
+        speelt de headervideo van de case (Studio: "Vimeo-achtergrondvideo in de hero"), anders blijft de foto. Hier vier cases.
       </p>
     </Container>
     <CaseGrid {...caseGridProps(cases.slice(0, 4), 'events')} id="sg-casegrid" />

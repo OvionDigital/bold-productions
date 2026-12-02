@@ -4,6 +4,7 @@
  * (doelgroep, dienst) en een raster met casekaarten (twee per rij, ≤991 één).
  * Filteren in scripts/case-filter.ts; ?filter=<doelgroep> in de URL kiest vooraf een
  * doelgroep (menulinks "Cases → Events" e.d.). Zonder JS staan alle cases er.
+ * Bij hover speelt de headervideo van de case (CaseCard `hoverVideo`).
  */
 import CaseCard from '../ui/CaseCard.astro';
 import type { Case } from '../../data/cases';
@@ -61,7 +62,7 @@ const { id, filters, items, emptyText, label } = Astro.props;
     {
       items.map(({ item, tags, audiences, services }) => (
         <li class="case-grid__item" data-audiences={audiences.join('|')} data-services={services.join('|')}>
-          <CaseCard item={item} tags={tags} sizes="(max-width: 991px) 100vw, 50vw" />
+          <CaseCard item={item} tags={tags} sizes="(max-width: 991px) 100vw, 50vw" hoverVideo />
         </li>
       ))
     }
