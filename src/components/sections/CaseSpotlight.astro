@@ -36,7 +36,7 @@ const candidates = items?.length ? items : fixed ? [fixed] : spotlightCandidates
       {
         candidates.map((item, index) => (
           <div class="case-spotlight__card" hidden={index > 0}>
-            <CaseCard item={item} />
+            <CaseCard item={item} hoverVideo />
           </div>
         ))
       }

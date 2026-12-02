@@ -38,7 +38,8 @@ export const caseCardProjection = `{
   services,
   client,
   date,
-  video
+  video,
+  "hoverVideo": hoverVideo.asset->url
 }`;
 
 const allCasesQuery = `*[_type == "caseStudy" && defined(slug.current)] | order(coalesce(sortOrder, 999) asc, _createdAt asc) ${caseCardProjection}`;
@@ -136,6 +137,7 @@ export interface RawCase extends RawTargeting, Omit<RawMultiTargeting, 'audience
   client?: string | null;
   date?: string | null;
   video?: Vimeo | null;
+  hoverVideo?: string | null;
 }
 
 const hasImage = (img: Img): img is SanityImageRef => Boolean(img?.src);
@@ -187,6 +189,7 @@ export function toCase(raw: RawCase | null | undefined): Case | null {
     client: opt(raw.client),
     date: opt(raw.date),
     video: vimeo(raw.video, `${raw.title} – Bold Productions`),
+    hoverVideo: opt(raw.hoverVideo),
   };
 }
 

@@ -64,6 +64,8 @@ export interface Case extends Targeting {
   date?: string;
   /** Vimeo-achtergrond in de hero (optioneel) */
   video?: { id: string; hash?: string; title: string };
+  /** Korte stille loop (mp4/webm-URL) die op de kaart bij hover speelt; anders de Vimeo-video */
+  hoverVideo?: string;
   meta?: { title: string; description: string };
   /** Grote introtekst onder de hero (oplichtend bij scrollen) */
   introText?: Rich;
