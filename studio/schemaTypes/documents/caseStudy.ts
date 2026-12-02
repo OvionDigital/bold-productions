@@ -74,7 +74,7 @@ export const caseStudy = defineType({
       group: 'card',
       options: { accept: 'video/mp4,video/webm' },
       description:
-        'Korte loop (5–6 sec, liggend, zonder geluid, 720p, liefst onder 1 MB). Speelt direct af als je over de kaart beweegt. Leeg = de Vimeo-video hierboven (laadt trager).',
+        'Korte loop (5–6 sec, liggend, zonder geluid, 720p, liefst onder 1 MB). Speelt direct af als je over de kaart beweegt. Leeg = de foto blijft staan.',
     }),
     ...caseTargetingFields({ group: 'card' }),
     defineField({ name: 'client', title: 'Klant', type: 'string', group: 'card' }),

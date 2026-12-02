@@ -6,13 +6,11 @@
  * `tags`: labels onderaan (doelgroep + diensten), zoals in het casesoverzicht
  * (Webflow .work-overview-item.overview: ≤767 vierkant).
  * `hoverVideo`: bij hover (alleen met een muis) speelt de korte loop van de case (`item.hoverVideo`,
- * eigen mp4: laadt vooraf zodra de kaart bijna in beeld is, start direct; scripts/hover-video.ts),
- * anders de headervideo van Vimeo (laadt pas bij hover, trager; scripts/hover-vimeo.ts).
- * Zonder beide blijft de foto staan.
+ * Studio "Video bij hover op de kaart": laadt vooraf zodra de kaart bijna in beeld is, start direct;
+ * scripts/hover-video.ts). Zonder clip blijft de foto staan.
  */
 import Heading from './Heading.astro';
 import CmsPicture from './CmsPicture.astro';
-import VimeoBackground from './VimeoBackground.astro';
 import { caseUrl, type Case } from '../../data/cases';
 
 interface Props {
@@ -26,10 +24,9 @@ interface Props {
 
 const { item, tags, sizes = '(max-width: 991px) 100vw, (max-width: 1439px) 67vw, 50vw', hoverVideo = false, class: className } = Astro.props;
 const clip = hoverVideo ? item.hoverVideo : undefined;
-const video = hoverVideo && !clip ? item.video : undefined;
 ---
 
-<a href={caseUrl(item)} class:list={['case-card', { 'case-card--tagged': tags?.length }, className]} data-hover-video={clip ? '' : undefined} data-hover-vimeo={video ? '' : undefined}>
+<a href={caseUrl(item)} class:list={['case-card', { 'case-card--tagged': tags?.length }, className]} data-hover-video={clip ? '' : undefined}>
   <span class="case-card__shade" aria-hidden="true"></span>
   <CmsPicture
     src={item.image.src}
@@ -42,7 +39,6 @@ const video = hoverVideo && !clip ? item.video : undefined;
     class="case-card__image"
   />
   {clip && <video class="case-card__video" data-src={clip} muted loop playsinline preload="none" aria-hidden="true" />}
-  {video && <VimeoBackground id={video.id} hash={video.hash} title={video.title} playOnHover />}
   <span class="case-card__content">
     <Heading as="h3" text={item.title} gradient="green" flush class="case-card__title" />
     <span class="case-card__intro">{item.intro}</span>

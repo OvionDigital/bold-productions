@@ -3,7 +3,7 @@
  * Vimeo-achtergrondvideo (background=1) die de container vult (cover).
  * Het iframe krijgt pas een src na window.load (scripts/hero-video.ts) en fadet in
  * zodra Vimeo 'play' meldt. Tot die tijd blijft de poster (bijv. hero-afbeelding) zichtbaar.
- * `playOnHover`: pas laden en afspelen als de muis op het blok komt (split-hero, casekaarten; scripts/hover-vimeo.ts).
+ * `playOnHover`: pas laden en afspelen als de muis op het blok komt (split-hero; scripts/hover-vimeo.ts).
  * De verhouding komt uit Vimeo-oEmbed (breedbeeld, bijv. 2.2:1, vult anders niet de hoogte); terugval 16:9.
  */
 import { getVimeoMeta } from '../../lib/vimeo';
@@ -14,7 +14,7 @@ interface Props {
   /** Ook laden op schermen ≤767px */
   loadOnMobile?: boolean;
   title: string;
-  /** Laden/afspelen bij hover van het omringende blok ([data-split-half], [data-hover-vimeo]) i.p.v. na window.load */
+  /** Laden/afspelen bij hover van het omringende blok ([data-split-half]) i.p.v. na window.load */
   playOnHover?: boolean;
   class?: string;
 }

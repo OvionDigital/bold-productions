@@ -3,10 +3,8 @@
  * Het iframe krijgt pas een src bij de eerste hover, en nooit vóór window.load; daarna
  * speelt hij bij elke hover vanaf het begin en pauzeert hij bij verlaten. Fade-in zodra
  * Vimeo 'play' meldt (CSS: .vimeo-bg.is-playing). Via postMessage, zonder player.js.
- * Gebruikt door split-hero.ts en initHoverVimeos (casekaarten, [data-hover-vimeo]).
+ * Gebruikt door split-hero.ts.
  */
-import { motionEnabled } from './env';
-
 const VIMEO_ORIGIN = 'https://player.vimeo.com';
 
 interface Player {
@@ -50,17 +48,11 @@ function listen(): void {
 /**
  * Koppelt de hover-video in `trigger` ([data-play-on-hover]) aan hover en focus van `trigger`.
  * `enabled()` bepaalt per hover of het mag (bijv. alleen ≥1280 met muis); `onEnter`/`onLeave`
- * voor extra klassen. Zonder video werken `onEnter`/`onLeave` gewoon. `hideOnLeave`: bij
- * verlaten fadet de video weg en is de foto weer te zien (anders blijft het stilstaande beeld).
+ * voor extra klassen. Zonder video werken `onEnter`/`onLeave` gewoon.
  */
 export function bindHoverVimeo(
   trigger: HTMLElement,
-  {
-    enabled = () => true,
-    onEnter,
-    onLeave,
-    hideOnLeave = false,
-  }: { enabled?: () => boolean; onEnter?: () => void; onLeave?: () => void; hideOnLeave?: boolean } = {},
+  { enabled = () => true, onEnter, onLeave }: { enabled?: () => boolean; onEnter?: () => void; onLeave?: () => void } = {},
 ): void {
   listen();
   const wrapper = trigger.querySelector<HTMLElement>('[data-play-on-hover]');
@@ -82,7 +74,6 @@ export function bindHoverVimeo(
   const leave = () => {
     onLeave?.();
     player.wanted = false;
-    if (hideOnLeave) player.wrapper?.classList.remove('is-playing');
     if (player.ready) post(player.iframe, 'pause');
   };
   trigger.addEventListener('mouseenter', enter);
@@ -91,10 +82,3 @@ export function bindHoverVimeo(
   trigger.addEventListener('blur', leave);
 }
 
-/** Casekaarten e.d.: [data-hover-vimeo] met een VimeoBackground `playOnHover` erin. Alleen met een muis. */
-export function initHoverVimeos(): void {
-  const triggers = [...document.querySelectorAll<HTMLElement>('[data-hover-vimeo]')];
-  if (!triggers.length || !motionEnabled) return;
-  const mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
-  triggers.forEach((trigger) => bindHoverVimeo(trigger, { enabled: () => mouse.matches, hideOnLeave: true }));
-}
